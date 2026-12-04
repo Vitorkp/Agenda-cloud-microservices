@@ -252,6 +252,32 @@ Logs reais da aplicação rodando no Docker Compose, gerados com `scripts/gerar-
 | `logs-notificacoes-eventos.log` | confirmações, cancelamentos e lembretes disparados por eventos do RabbitMQ |
 | `prometheus-targets.txt` | as 8 réplicas e os exporters coletados pelo Prometheus |
 
+### Dashboard real (Grafana)
+
+![Visão geral](docs/evidencias/grafana-01-visao-geral.png)
+![Negócio e infraestrutura](docs/evidencias/grafana-02-negocio-infra.png)
+![Logs no Loki](docs/evidencias/grafana-03-logs.png)
+
+### RabbitMQ processando eventos
+
+![RabbitMQ](docs/evidencias/infra-04-rabbitmq-fila.png)
+
+### Aplicação
+
+| Cliente: agendar | Cliente: meus agendamentos |
+|---|---|
+| ![Agendar](docs/evidencias/app-01-agendar.png) | ![Meus agendamentos](docs/evidencias/app-02-meus-agendamentos.png) |
+
+| Admin: agenda do dia | Admin: notificações enviadas |
+|---|---|
+| ![Agenda do dia](docs/evidencias/app-03-agenda-do-dia.png) | ![Notificações](docs/evidencias/app-04-notificacoes.png) |
+
+### Alta disponibilidade: uma réplica derrubada
+
+![Réplica caída](docs/evidencias/ha-01-replica-caida.png)
+
+Com `agenda-booking-service-1` parado, o painel mostra 7 instâncias (laranja) e a aplicação continua atendendo pela outra réplica.
+
 Testes de alta disponibilidade feitos:
 - **Notificador desligado:** os eventos ficaram na fila do RabbitMQ (`consumidores=0`) e foram processados quando o serviço voltou.
 - **Réplica derrubada:** com uma das réplicas do `booking-service` parada, todas as requisições seguiram respondendo `200`.

@@ -49,7 +49,8 @@ async function virtualUser(n) {
 
     const service = pick(services.data);
     const professional = pick(professionals.data);
-    const date = futureDate(1 + Math.floor(Math.random() * 14));
+    // Datas espalhadas em 90 dias para a agenda não lotar em execuções longas.
+    const date = futureDate(1 + Math.floor(Math.random() * 90));
     const q = new URLSearchParams({ date, serviceId: service.id, professionalId: professional.id });
     const avail = await call(`/bookings/availability?${q}`, { token });
 
